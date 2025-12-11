@@ -3,36 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurante Sabores del Mundo</title>
+    <title>Ristorante La Bella Italia</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
         body {
             font-family: 'Arial', sans-serif;
-            margin-left: 250px; /* espacio para el nav lateral */
+            margin-left: 250px;
+            background-color: #f8f5f0; /* color crema elegante */
         }
 
-        /* NAV DESKTOP IZQUIERDO */
+        /* -------- NAV LATERAL ---------- */
         .sidebar {
             position: fixed;
             top: 0;
             left: 0;
             width: 250px;
             height: 100%;
-            background-color: #343a40;
+            background: linear-gradient(180deg, #1f3d1f, #123015); /* verde oscuro italiano */
             color: white;
             display: flex;
             flex-direction: column;
             align-items: center;
             padding-top: 2rem;
-            box-shadow: 3px 0 8px rgba(0, 0, 0, 0.2);
+            box-shadow: 3px 0 8px rgba(0,0,0,0.3);
         }
 
         .sidebar h3 {
-            color: #ffc107;
+            color: #ffcc00; /* dorado italiano */
             margin-bottom: 2rem;
             font-weight: bold;
+            font-size: 1.8rem;
+            text-shadow: 1px 1px 3px black;
         }
 
         .sidebar a {
@@ -42,16 +45,17 @@
             display: block;
             width: 100%;
             text-align: center;
-            transition: background 0.3s;
+            transition: 0.3s;
+            font-size: 1.1rem;
         }
 
         .sidebar a:hover {
-            background-color: #495057;
+            background-color: #2b5128;
         }
 
-        /* HERO */
+        /* -------- HERO ITALIANO -------- */
         .hero {
-            background: url('https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg') no-repeat center center;
+            background: url('https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg') no-repeat center center;
             background-size: cover;
             height: 90vh;
             color: white;
@@ -63,12 +67,13 @@
 
         .hero h1 {
             font-size: 4rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.7);
+            font-weight: bold;
         }
 
         .menu-section img {
             width: 100%;
-            border-radius: 8px;
+            border-radius: 10px;
         }
 
         .menu-item {
@@ -76,52 +81,49 @@
         }
 
         .footer {
-            background-color: #343a40;
+            background-color: #1f3d1f;
             color: white;
             padding: 2rem 0;
+            text-align: center;
         }
 
         .footer a {
-            color: #ffc107;
+            color: #ffcc00;
             text-decoration: none;
         }
 
-        /* RESPONSIVE */
         @media (max-width: 768px) {
-            body {
-                margin-left: 0;
-            }
-
-            .sidebar {
-                display: none; /* ocultar sidebar en móvil */
-            }
+            body { margin-left: 0; }
+            .sidebar { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <!-- NAV LATERAL IZQUIERDO -->
+    <!-- -------- NAV LATERAL IZQUIERDO -------- -->
     <nav class="sidebar">
-        <h3>Sabores</h3>
-        <a href="{% url "main_index" %}">Inicio</a>
-        <a href="{% url "platillos:categoria_list" %}">Categorias</a>
-        <a href="{% url "platillos:platillos_list" %}">Platillos</a>
-        <a href="{% url "ordenes:ordenes_list" %}">Ordenes</a>
-        <a href="{% url "ordenes:mesas_list" %}">Mesas</a>
-        <a href="{% url "ordenes:mesas_estado_list" %}">Estado de Mesas</a>
-        <a href="{% url "platillos:platillos_list" %}">Platillos</a>
-        <a href="{% url 'ordenes:pagos_list' %}"><i class="bi bi-credit-card"></i> Pagos</a>
+        <h3>La Bella Italia</h3>
+
+        <a href="{% url 'main_index' %}">Inicio</a>
+        <a href="{% url 'platillos:categoria_list' %}">Categorías</a>
+        <a href="{% url 'platillos:platillos_list' %}">Platillos</a>
+        <a href="{% url 'ordenes:ordenes_list' %}">Órdenes</a>
+        <a href="{% url 'ordenes:mesas_list' %}">Mesas</a>
+        <a href="{% url 'ordenes:mesas_estado_list' %}">Estado de Mesas</a>
+        <a href="{% url 'ordenes:pagos_list' %}">Pagos</a>
+
         {% if request.user.is_authenticated %}
-        <a href="{% url "accounts:logout" %}">Cerrar Sesion</a>
+            <a href="{% url 'accounts:logout' %}">Cerrar Sesión</a>
         {% else %}
-        <a href="{% url "accounts:login" %}">Iniciar Sesion</a>
-        <a href="{% url "accounts:register" %}">Registrarte</a>
+            <a href="{% url 'accounts:login' %}">Iniciar Sesión</a>
+            <a href="{% url 'accounts:register' %}">Registrarte</a>
         {% endif %}
     </nav>
 
+    <!-- CONTENIDO -->
     {% block content %}{% endblock content %}
 
-    <!-- Bootstrap JS -->
+    <!-- JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
